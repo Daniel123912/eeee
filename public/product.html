@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар - ReBike Store</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/product.css">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚴</text></svg>">
+</head>
+<body>
+    <!-- Контейнер для шапки -->
+    <div id="headerContainer"></div>
+
+    <main class="main">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="/">Главная</a> / <span id="breadcrumbTitle">Товар</span>
+            </div>
+            
+            <div class="product-page" id="productPage">
+                <div class="loading" id="loading">Загрузка товара...</div>
+                
+                <div class="product-detail" id="productDetail" style="display: none;">
+                    <!-- Контент будет загружен через JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Контейнер для футера -->
+    <div id="footerContainer"></div>
+
+    <!-- Модальное окно заказа -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Оформить заказ</h3>
+            
+            <div class="product-info" id="modalProductInfo">
+                <!-- Информация о товаре -->
+            </div>
+            
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="customerName">Ваше имя *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email *</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Телефон</label>
+                    <input type="tel" id="customerPhone">
+                </div>
+                
+                <!-- ДОБАВИТЬ ЭТО ПОЛЕ -->
+                <div class="form-group">
+                    <label for="customerAddress">Адрес доставки</label>
+                    <textarea id="customerAddress" rows="2" placeholder="Укажите адрес для доставки"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerComment">Комментарий к заказу</label>
+                    <textarea id="customerComment" rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="btn-primary">Отправить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Подключаем скрипты -->
+    <script src="js/components.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>
